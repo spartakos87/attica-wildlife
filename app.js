@@ -19,8 +19,10 @@ const totals=r=>'<strong>'+r.length+'</strong> '+plural(r.length,'αναφορά
 const portrait=k=>'<span aria-hidden="true" class="portrait '+k+'"></span>';
 const round=k=>'<span class="round '+k+'">'+portrait(k)+'</span>';
 const ordered=rows=>[...rows].sort((a,b)=>when(b).localeCompare(when(a))||b.published.localeCompare(a.published));
+const apiSource='https://raw.githubusercontent.com/spartakos87/attica-wildlife/main/sightings.json';
 let data,rows=[],map,markers,locations,street,streetActive=false,base='nature',timer,queryTimer;
 let chosen=new Set();
+const alias=t=>norm(t).split(' (')[0];
 const selected=k=>k==='all'?chosen.size===0:chosen.has(k);
 const active=()=>chosen.size>0||$('period').value!=='all'||!!$('query').value;
 const nowHistory=()=>location.hash==='#history';
@@ -35,7 +37,11 @@ function getRows(){
  if(period==='custom'){low=$('since').value;high=$('until').value||high}
  else if(period!=='all'){
   const d=new Date(high+'T00:00:00Z');
-  d.setUTCDate(d.getUTCDate()-Number(period)+1);low=d.toISOString().slice(0,10);
+  if(period==='365'){
+    const month=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()-1);
+    if(d.getUTCMonth()===month)d.setUTCDate(d.getUTCDate()+1);
+  }else d.setUTCDate(d.getUTCDate()-Number(period)+1);
+  low=d.toISOString().slice(0,10);
  }
  const exact=Object.keys(data.areas).find(k=>norm(name(k))===q);
  const subset=data.records.filter(r=>(!q||(exact?r.area===exact:norm(geo(r.area)).includes(q)))&&when(r)>=low&&when(r)<=high);
@@ -50,6 +56,27 @@ function choose(k){
 }
 function reset(){
  $('query').value='';chosen.clear();$('period').value='all';$('since').value='';$('until').value='';update(true)
+}
+function readFilters(){
+ const p=new URLSearchParams(location.search);
+ const area=p.get('area');
+ $('query').value=Object.hasOwn(data.areas,area)?name(area):(p.get('q')||'');
+ chosen=new Set(p.getAll('species').filter(k=>keys.includes(k)));
+ if(chosen.size===4)chosen.clear();
+ $('period').value=['7','30','90','365','custom'].includes(p.get('period'))?p.get('period'):'all';
+ for(const key of ['since','until'])$(key).value=p.get(key)||'';
+}
+function syncFilters(){
+ const url=new URL(location.href),p=url.searchParams;
+ for(const key of ['area','q','species','period','since','until'])p.delete(key);
+ for(const k of chosen)p.append('species',k);
+ const q=$('query').value.trim(),a=Object.keys(data.areas).find(k=>norm(name(k))===norm(q));
+ if(a)p.set('area',a);
+ else if(q)p.set('q',q);
+ const period=$('period').value;
+ if(period!=='all')p.set('period',period);
+ if(period==='custom')for(const key of ['since','until'])if($(key).value)p.set(key,$(key).value);
+ if(url.href!==location.href)history.replaceState(null,'',url);
 }
 function makeControls(){
  $('species').innerHTML=keys.map(k=>'<button class="animal '+k+'" data-k="'+k+'">'+portrait(k)+'<span>'+labels[k]+'</span><span class="count"></span></button>').join('');
@@ -76,6 +103,7 @@ function makeControls(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);layers(false)}});
  $('home').onclick=()=>{reset();drawer(false)};
  window.addEventListener('hashchange',route);
+ window.addEventListener('popstate',()=>{readFilters();update(false);route()});
 }
 function drawer(show){
  $('panel').classList.toggle('open',show);$('shade').hidden=!show;
@@ -95,6 +123,7 @@ function route(){
 }
 function update(refit){
  let subset;[subset,rows]=getRows();
+ syncFilters();
  $('custom').hidden=$('period').value!=='custom';
  $('until').min=$('since').value;
  $('since').max=$('until').value||today();
@@ -109,7 +138,8 @@ function update(refit){
   if(b.querySelector('.count'))b.querySelector('.count').textContent=n;
  });
  $('summary').innerHTML=$('archiveCount').innerHTML=totals(rows);
- $('mobileSummary').innerHTML=totals(rows)+'<small>'+(active()?'Φιλτραρισμένο ιστορικό':'Τελευταίος έλεγχος '+format(data.checked))+'</small>';
+ const note=[$('query').value.trim(),$('period').value==='all'?'':$('period').selectedOptions[0].textContent,...[...chosen].map(k=>labels[k])].filter(Boolean).join(' · ');
+ $('mobileSummary').innerHTML=totals(rows)+'<small>'+esc(note||'Τελευταίος έλεγχος '+format(data.checked))+'</small>';
  $('done').textContent='Προβολή αποτελεσμάτων ('+rows.length+')';
  $('showFilters').style.color=active()?'#197248':'';
  $('empty').hidden=!!rows.length;
@@ -143,15 +173,35 @@ function drawHistory(){
 function breakdown(list){
  return keys.map(k=>[k,list.filter(r=>r.species===k).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
 }
-function showDetail(list,fromList=false){
- let areas=distinct(list);
- $('detailsTitle').textContent=areas.length===1?name(areas[0]):count(list.length)+' σε '+areas.length+' περιοχές';
- let head=areas.map(a=>'<div class="breakdown">'+(areas.length===1?'':'<h3>'+esc(name(a))+'</h3>')+breakdown(list.filter(r=>r.area===a)).map(([k,n])=>'<span class="chip '+k+'">'+portrait(k)+labels[k]+' · '+n+'</span>').join('')+'</div>').join('');
- if(areas.length>1)head+='<button class="zoom-group">'+icon('Scan')+' Μεγέθυνση περιοχών</button>';
- $('detailsBody').innerHTML=head+ordered(list).map(r=>story(r,fromList||areas.length>1)).join('');
- linkSpots($('detailsBody'));
- if(areas.length>1)$('detailsBody').querySelector('.zoom-group').onclick=()=>{$('details').close();fitResults(areas,true)};
- $('details').showModal();$('details').scrollTop=0;
+function showDetail(list,fromList=false,pick=null){
+ const areas=distinct(list);
+ const visible=pick?list.filter(r=>r.area===pick.area&&r.species===pick.species):list;
+ const one=areas.length===1;
+ $('detailsTitle').textContent=pick?name(pick.area):one?name(areas[0]):count(list.length)+' σε '+areas.length+' περιοχές';
+ let head='';
+ if(pick){
+  head='<button class="zoom-group show-group">'+icon('List')+' Όλες οι αναφορές της ομάδας ('+list.length+')</button>';
+ }else{
+  const drill=!one||breakdown(list).length>1;
+  for(const area of areas){
+   head+='<div class="breakdown">'+(one?'':'<h3>'+esc(name(area))+'</h3>');
+   for(const [k,n] of breakdown(list.filter(r=>r.area===area))){
+    const text=portrait(k)+labels[k]+' · '+n;
+    head+=drill?'<button class="chip '+k+'" data-drill="'+esc(area)+'" data-type="'+k+'" aria-label="'+esc(name(area))+' · '+labels[k]+', '+count(n)+'">'+text+'</button>':'<span class="chip '+k+'">'+text+'</span>';
+   }
+   head+='</div>';
+  }
+  if(!one)head+='<button class="zoom-group">'+icon('Scan')+' Μεγέθυνση περιοχών</button>';
+ }
+ const body=$('detailsBody');
+ body.innerHTML=head+ordered(visible).map(r=>story(r,fromList||!one)).join('');
+ linkSpots(body);
+ body.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>showDetail(list,fromList,{area:b.dataset.drill,species:b.dataset.type}));
+ if(pick)body.querySelector('.show-group').onclick=()=>showDetail(list,fromList);
+ else if(!one)body.querySelector('.zoom-group').onclick=()=>{$('details').close();fitResults(areas,true)};
+ if(!$('details').open)$('details').showModal();
+ else $('details').querySelector('.close').focus({preventScroll:true});
+ $('details').scrollTop=0;
 }
 const places=[
  [37.981,23.728,'Αθήνα','city'],[38.162,23.701,'ΠΑΡΝΗΘΑ','hill'],[38.07,23.88,'ΠΕΝΤΕΛΗ','hill'],
@@ -178,6 +228,7 @@ const places=[
 function layers(show){$('layerMenu').hidden=!show;$('layer').setAttribute('aria-expanded',String(show))}
 function setBase(next){
  base=next;layers(false);let on=base==='osm';
+ map.setMaxBounds(on?[[35.58,22.64],[38.63,24.78]]:[[37.23,22.62],[38.66,24.86]]);
  document.querySelectorAll('[data-layer]').forEach(b=>{
   const active=b.dataset.layer===base;b.setAttribute('aria-pressed',String(active));b.innerHTML=(active?icon('Check'):'')+(b.dataset.layer==='osm'?'OpenStreetMap':'Φυσικός χάρτης')
  });
@@ -186,7 +237,7 @@ function setBase(next){
  drawMap();
 }
 function createMap(){
- map=L.map('map',{zoomControl:false,zoomSnap:.1,zoomDelta:.75,wheelPxPerZoomLevel:115,maxZoom:14,minZoom:8.8,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,maxBoundsViscosity:1,maxBounds:[[35.58,22.64],[38.63,24.78]]});
+ map=L.map('map',{zoomControl:false,zoomSnap:.1,zoomDelta:.75,wheelPxPerZoomLevel:115,maxZoom:14,minZoom:8.8,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,maxBoundsViscosity:1,maxBounds:[[37.23,22.62],[38.66,24.86]]});
  map.attributionControl.setPrefix('<a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a>');
  map.createPane('base');map.getPane('base').style.zIndex=155;
  map.createPane('names');map.getPane('names').style.zIndex=410;
@@ -210,15 +261,16 @@ function createMap(){
 function fitResults(areaIds=distinct(rows),zoom=false){
  if(!areaIds.length)areaIds=Object.keys(data.areas);
  const narrow=mobile.matches,r=$('panel').getBoundingClientRect();
- const left=narrow?36:Math.ceil(r.right)+56;
- const top=narrow?128:74,right=narrow?55:82,bottom=narrow?132:94;
+ const left=narrow?37:Math.ceil(r.right)+61;
+ const top=narrow?128:74,right=narrow?64:112,bottom=narrow?132:94;
  let bounds=L.latLngBounds(areaIds.map(center));
  const maxZ=areaIds.length===1?12:zoom?13.5:11.55;
  const padTL=L.point(left,top),padBR=L.point(right,bottom);
- const size=map.getSize();
- const z=Math.max(8.8,Math.min(maxZ,map.getBoundsZoom(bounds,false,padTL.add(padBR))));
+ 
+ const z=Math.max(areaIds.some(k=>center(k)[0]<37.25)?7.0:8.8,Math.min(maxZ,map.getBoundsZoom(bounds,false,padTL.add(padBR))));
  const pos=map.project(bounds.getCenter(),z).add(padBR.subtract(padTL).divideBy(2));
  if(areaIds.some(k=>center(k)[0]<37.25)&&base==='nature')setBase('osm');
+ map.setMinZoom(base==='osm'?7.0:8.8);
  map.setView(map.unproject(pos,z),z,{animate:false});
  drawMap();
 }
@@ -247,32 +299,44 @@ function drawMap(){
   const list=rows.filter(r=>group.a.includes(r.area));
   const types=breakdown(list),k=types[0][0],mixed=types.length>1;
   const dia=(small?36:46)+Math.min(small?6:9,Math.ceil(Math.log2(list.length)*3));
-  const html='<div class="pin '+k+(mixed?' mixed':'')+'">'+portrait(k)+(mixed?'<span class="portrait satellite '+types[1][0]+'"></span>':'')+'<b>'+list.length+'</b></div>';
+  const companions=types.slice(1).map(([other],index)=>'<span class="portrait satellite extra'+index+' '+other+'"></span>').join('');
+  const html='<div class="pin '+k+(mixed?' mixed':'')+'">'+portrait(k)+companions+'<b>'+list.length+'</b></div>';
   const loc=group.a.map(name).join(' · '),detail=types.map(([k,n])=>labels[k]+' × '+n).join(' · ');
   const point=map.unproject(group.p,z);
   const marker=L.marker(point,{icon:L.divIcon({className:'bubble',html,iconSize:[dia,dia],iconAnchor:[dia/2,dia/2]}),keyboard:true,riseOnHover:true}).addTo(markers);
   marker.on('click',()=>{marker.closeTooltip();showDetail(list)});
-  if(!small&&!L.Browser.touch)marker.bindTooltip('<b>'+esc(loc)+'</b><br><small>'+detail+'</small>',{direction:'top',className:'bio-tip',offset:[0,-dia/2-5],opacity:1});
+  if(!small&&matchMedia('(hover:hover)').matches)marker.bindTooltip('<b>'+esc(loc)+'</b><br><small>'+detail+'</small>',{direction:'top',className:'bio-tip',offset:[0,-dia/2-5],opacity:1});
   const el=marker.getElement();el.setAttribute('aria-label',loc+', '+count(list.length)+'. '+detail);
   el.setAttribute('role','button');el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();showDetail(list)}};
   let r=dia/2+5;boxes.push([group.p.x-r,group.p.y-r-4,group.p.x+r+3,group.p.y+r]);
  }
  if(streetActive)return;
- const candidates=[...places,...distinct(rows).map(k=>[...center(k),name(k),'small'])];
+ const drawnAreas=distinct(rows).filter(k=>!places.some(p=>alias(p[2])===alias(name(k)))).map(k=>[...center(k),name(k),'small']);
+ const candidates=[...places.slice(0,16),...drawnAreas,...places.slice(16)];
  const used=new Set();
  for(const [lat,lon,t,kind] of candidates){
-  if(used.has(t))continue;
-  const p=toP([lat,lon]);const w=t.length*(kind==='sea'?10:kind==='city'?13:kind==='town'?9:8)+9;
-  const h=kind==='city'?30:22;
-  const offsets=kind==='sea'?[[0,0]]:[[0,0],[0,small?34:42],[0,small?-35:-43],[w/2+34,0],[-w/2-34,0]];
+  if(used.has(alias(t)))continue;
+  if(small&&z<9.5&&kind==='small')continue;
+  const p=toP([lat,lon]);const w=t.length*(kind==='sea'?10:kind==='city'?(small?10:13):kind==='town'?9:8)+9;
+  const h=kind==='city'?(small?22:30):22;
+  const gap=small?39:46;
+  const offsets=kind==='sea'?[[0,0]]:[[0,0],[0,gap],[0,-gap],[w/2+(small?27:36),0],[-w/2-(small?27:36),0]];
+  if(kind==='city'){
+    if(small)offsets.splice(1,0,[w/2+13,11],[w/2+20,17],[w/2+16,-4],[w/2+18,24]);
+    offsets.push([w/2+27,15],[w/2+27,-18],[0,52],[0,-52]);
+  }
+  if(kind==='hill'&&z<9.4&&t==='ΥΜΗΤΤΟΣ')continue;
   for(let [x,y] of offsets){
    const b=[p.x+x-w/2,p.y+y-h/2,p.x+x+w/2,p.y+y+h/2];
    if(boxes.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1]))continue;
    if((x||y)&&kind===''&&z<10.35)continue;
+   if(x&&kind==='small'&&z<11)continue;
+   if((x||y)&&kind==='small'&&z<10.6)continue;
+   if((x||y)&&kind==='hill'&&z<10.4)continue;
    const point=map.unproject(p.add([x,y]),z);
    const html='<span class="'+kind+'">'+esc(t)+'</span>';
    L.marker(point,{pane:'names',icon:L.divIcon({className:'map-label',html,iconSize:[0,0]}),keyboard:false,interactive:false}).addTo(locations);
-   used.add(t);boxes.push(b);break;
+   used.add(alias(t));boxes.push(b);break;
   }
  }
 }
@@ -280,22 +344,32 @@ async function readData(url){
  let resp=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout?.(8500)});
  if(!resp.ok)throw Error('HTTP '+resp.status);
  let d=await resp.json();
- if(!Array.isArray(d.records)||!d.areas||!d.checked||d.records.some(r=>!keys.includes(r.species)||!Array.isArray(d.areas[r.area])||!r.published))throw Error('Μη έγκυρο αρχείο');
+ if(!Array.isArray(d.records)||!d.areas||!/^\d{4}-\d{2}-\d{2}$/.test(d.checked)||d.records.some(r=>!keys.includes(r.species)||!Array.isArray(d.areas[r.area])||!/^\d{4}-\d{2}-\d{2}$/.test(r.published)||(r.observed!==null&&!/^\d{4}-\d{2}-\d{2}$/.test(r.observed))))throw Error('Μη έγκυρο αρχείο');
  return d;
 }
 function statusDate(){
  $('sync').innerHTML=icon('RefreshCw')+'Τελευταίος έλεγχος '+esc(format(data.checked));
  $('checked').textContent='Τελευταίος έλεγχος πηγών στις '+format(data.checked)+'.';
 }
+async function refreshData(){
+ const cloud=location.hostname.endsWith('.chatgpt.site');
+ if(document.hidden||$('details').open)return;
+ try{
+  const current=await readData(cloud?apiSource:'./sightings.json');
+  if(current.checked>=data.checked&&JSON.stringify(current)!==JSON.stringify(data)){
+    data=current;statusDate();
+    $('areas').innerHTML=Object.values(data.areas).map(a=>a[0]).sort((a,b)=>a.localeCompare(b,'el')).map(n=>'<option value="'+esc(n)+'"></option>').join('');
+    update(true);
+  }
+ }catch{announce('Εμφανίζεται το αποθηκευμένο ιστορικό της '+format(data.checked)+'.')}
+}
 async function start(){
  try{
   data=await readData('./sightings.json');
-  makeControls();
-  const params=new URLSearchParams(location.search);
-  const area=params.get('area');
-  if(Object.hasOwn(data.areas,area)) $('query').value=name(area);
-  for(const species of params.getAll('species')) if(keys.includes(species)) chosen.add(species);
-  statusDate();createMap();update(false);route();
+  makeControls();readFilters();statusDate();createMap();update(false);route();
+  if(location.hostname.endsWith('.chatgpt.site'))refreshData();
+  setInterval(refreshData,3600000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data.checked<today())refreshData()});
  }catch(err){
   console.error(err);$('empty').textContent='Δεν φορτώθηκε το ιστορικό. Ανανέωσε τη σελίδα.';$('empty').hidden=false;
  }

@@ -206,3 +206,13 @@ dialog::backdrop,.backdrop{background:#0d251f60;backdrop-filter:blur(3px)}
 @media(max-width:490px){nav a i{display:none}header{gap:9px}.art-meta .meta svg{display:none}.hist-head{padding-top:1px}.brand{font-size:1.04rem}nav a{font-size:.83rem}nav{gap:12px}}
 @media(max-width:379px){.mobileFilter span{display:none}.mobileFilter{padding:9px}.brand img{width:30px;height:30px}.brand{font-size:.975rem}header{padding:0 8px;gap:6px}nav{gap:9px}nav a{font-size:.79rem}.quick{width:39px;height:41px;--pic:35px}.recent-item time{display:none}.animal{font-size:.85rem}.mobileBar{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.pin .satellite{top:auto;left:auto;right:-8px;bottom:-4px}
+.pin .satellite.extra1{right:auto;left:-8px}
+.pin .satellite.extra2{right:auto;left:-7px;top:-7px;bottom:auto}
+#mobileSummary{min-width:0}#mobileSummary small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:800px){.pin .satellite{right:-6px;bottom:-5px}.pin .satellite.extra1{left:-6px}.pin .satellite.extra2{top:-5px;left:-5px}}
+@media(max-width:490px){nav a i[data-icon]{display:none}}
+button.chip{box-shadow:inset 0 0 0 1px #52623821}
+button.chip:after{content:'›';font-size:1.13rem;line-height:1;opacity:.72}
+button.chip:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+@media(max-height:500px) and (max-width:800px){:root{--nav:48px}.compactFilters{top:5px}.mobileBar{bottom:12px;padding:3px 10px;min-height:44px}.mobileBar small{display:none}.map-tools{top:69px}.map-tools button{height:34px;width:34px}.map-tools button svg{height:17px;width:17px}}
