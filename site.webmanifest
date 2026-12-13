@@ -1,0 +1,14 @@
+{
+  "name": "Ίχνη Αττικής · Χάρτης άγριας ζωής",
+  "short_name": "Ίχνη Αττικής",
+  "lang": "el",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f4f6f2",
+  "icons": [
+    {"src": "./assets/mark.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "./assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Διαδραστικός χάρτης και ιστορικό αναφορών για λύκους, αγριογούρουνα, ελάφια και αλεπούδες στην Αττική. Αναζήτηση ανά περιοχή, ζώο και περίοδο.">
+<meta name="theme-color" content="#ffffff">
+<title>Ίχνη Αττικής · Χάρτης άγριας ζωής</title>
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta property="og:locale" content="el_GR">
+<meta property="og:title" content="Ίχνη Αττικής · Χάρτης άγριας ζωής">
+<meta property="og:description" content="Διάλεξε ζώο και δες το ιστορικό αναφορών ανά περιοχή στην Αττική.">
+<meta property="og:image" content="https://spartakos87.github.io/attica-wildlife/assets/wildlife.webp">
+<link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+<link rel="preload" href="./assets/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="./assets/inter-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./vendor/leaflet.css">
+<link rel="stylesheet" href="./site.css">
+<script defer src="./vendor/leaflet.min.js"></script>
+<script defer src="./icons.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="#map" id="home"><img src="./assets/mark.svg" width="44" height="44" alt=""><span>Ίχνη Αττικής</span></a>
+ <nav aria-label="Πλοήγηση">
+  <a href="#map" id="mapLink" aria-current="page"><i data-icon="Map"></i>Χάρτης</a>
+  <a href="#history" id="historyLink"><i data-icon="History"></i>Ιστορικό</a>
+ </nav>
+ <div class="right"><span class="sync" id="sync"></span><button class="info" id="info" aria-label="Πληροφορίες"><i data-icon="Info"></i><span>Πληροφορίες</span></button></div>
+</header>
+<main>
+ <section id="mapView" aria-label="Χάρτης αναφορών">
+  <div id="map" aria-label="Διαδραστικός χάρτης της Αττικής"></div>
+  <div class="map-tools">
+    <div class="zoom"><button id="plus" title="Μεγέθυνση" aria-label="Μεγέθυνση"><i data-icon="Plus"></i></button><button id="minus" title="Σμίκρυνση" aria-label="Σμίκρυνση"><i data-icon="Minus"></i></button></div>
+    <button id="fit" title="Προβολή όλων των αποτελεσμάτων" aria-label="Προβολή όλων των αποτελεσμάτων"><i data-icon="Scan"></i></button>
+    <button id="layer" aria-expanded="false" title="Υπόβαθρο χάρτη" aria-label="Υπόβαθρο χάρτη"><i data-icon="Layers3"></i></button>
+    <div id="layerMenu" hidden><button data-layer="nature">Φυσικός χάρτης</button><button data-layer="osm">OpenStreetMap</button></div>
+  </div>
+  <button class="legend" id="legend"><i data-icon="Info"></i><span>Ο αριθμός δείχνει πόσες αναφορές υπάρχουν</span></button>
+  <div id="empty" hidden><i data-icon="SearchX"></i>Δεν βρέθηκαν αναφορές.<button class="text reset">Καθαρισμός φίλτρων</button></div>
+ </section>
+ <section id="historyView" hidden aria-labelledby="archiveHeading">
+  <div class="hist-head"><div><h1 id="archiveHeading">Ιστορικό αναφορών</h1><p id="archiveCount"></p></div>
+  <label class="sorting field"><i data-icon="ArrowUpDown"></i><select id="sort" aria-label="Σειρά αναφορών"><option value="recent">Νεότερες πρώτα</option><option value="old">Παλαιότερες πρώτα</option><option value="zone">Ανά περιοχή</option></select><i data-icon="ChevronDown"></i></label>
+  </div>
+  <div id="historyRows"></div>
+ </section>
+ <div class="compactFilters">
+  <div id="quick"></div>
+  <button class="mobileFilter" id="showFilters" aria-label="Όλα τα φίλτρα"><i data-icon="SlidersHorizontal"></i><span>Φίλτρα</span></button>
+ </div>
+ <button class="backdrop" id="shade" hidden aria-label="Κλείσιμο φίλτρων"></button>
+ <aside id="panel" aria-label="Αναζήτηση και φίλτρα">
+   <div class="panel-top">
+    <div class="flex"><h1>Άγρια ζωή στην Αττική</h1><button id="hideFilters" class="plain-icon" aria-label="Κλείσιμο φίλτρων"><i data-icon="X"></i></button></div>
+    <p id="summary" aria-live="polite"></p>
+   </div>
+   <div class="field search"><i data-icon="Search"></i><input id="query" type="search" autocapitalize="off" autocomplete="off" placeholder="Αναζήτηση περιοχής" aria-label="Αναζήτηση περιοχής" list="areas"><button id="clear" class="plain-icon" hidden aria-label="Καθαρισμός αναζήτησης"><i data-icon="X"></i></button><datalist id="areas"></datalist></div>
+   <div class="flex species-head"><h2>Είδος ζώου</h2><button class="text" id="all">Όλα τα είδη</button></div>
+   <div class="species" id="species" role="group" aria-label="Είδος ζώου"></div>
+   <div class="flex period-head"><h2>Χρονική περίοδος</h2><button class="text reset" id="reset" hidden>Επαναφορά</button></div>
+   <label class="field period"><i data-icon="CalendarDays"></i><select id="period" aria-label="Χρονική περίοδος"><option value="all">Όλο το ιστορικό</option><option value="7">Τελευταίες 7 ημέρες</option><option value="30">Τελευταίες 30 ημέρες</option><option value="90">Τελευταίες 90 ημέρες</option><option value="365">Τελευταίοι 12 μήνες</option><option value="custom">Επιλογή ημερομηνιών</option></select><i data-icon="ChevronDown"></i></label>
+   <div id="custom" hidden><label>Από<input id="since" type="date"></label><label>Έως<input id="until" type="date"></label></div>
+   <div class="recent">
+    <div class="flex"><h2>Πρόσφατες αναφορές</h2><a href="#history" class="text">Προβολή όλων</a></div>
+    <div id="recentRows"></div>
+   </div>
+   <button id="done" class="primary">Εμφάνιση αποτελεσμάτων</button>
+ </aside>
+ <div class="mobileBar"><button id="mobileSummary"></button><button id="mobileSearch" aria-label="Αναζήτηση περιοχής"><i data-icon="Search"></i></button></div>
+</main>
+<dialog id="details" aria-labelledby="detailsTitle">
+ <div class="dialog-head"><h2 id="detailsTitle">Αναφορές</h2><button class="plain-icon close" aria-label="Κλείσιμο"><i data-icon="X"></i></button></div>
+ <div id="detailsBody"></div>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+ <div class="dialog-head"><h2 id="aboutTitle">Πώς διαβάζεις τον χάρτη</h2><button class="plain-icon close" aria-label="Κλείσιμο"><i data-icon="X"></i></button></div>
+ <div class="about-body">
+  <div class="animals" aria-hidden="true"><span class="portrait wolf"></span><span class="portrait boar"></span><span class="portrait deer"></span><span class="portrait fox"></span></div>
+  <h3>Τι μετρούν οι αριθμοί</h3>
+  <p>Κάθε αναφορά αφορά ένα είδος ζώου σε ένα περιστατικό. Μια αγέλη μετρά μία φορά. Αναδημοσιεύσεις του ίδιου περιστατικού μετρούν επίσης μία φορά.</p>
+  <p>Πάτησε μια φυσαλίδα για να δεις τις αναφορές ανά είδος και περιοχή. Όταν τα σημεία είναι κοντά, ο χάρτης τα ομαδοποιεί. Κάνε μεγέθυνση για να τα ξεχωρίσεις.</p>
+  <h3>Πηγές και ημερομηνίες</h3>
+  <p>Το αρχείο συγκεντρώνει επιλεγμένες δημόσιες αναφορές από μέσα ενημέρωσης, τοπικές πηγές και πρωτότυπες καταγραφές. Η ταυτοποίηση του είδους βασίζεται στην πηγή και μπορεί να αναθεωρηθεί.</p>
+  <p>Η ταξινόμηση και τα φίλτρα χρησιμοποιούν την ημερομηνία εμφάνισης, όταν αυτή είναι γνωστή. Διαφορετικά χρησιμοποιούν την ημερομηνία δημοσίευσης, με αντίστοιχη ένδειξη.</p>
+  <h3>Θέσεις κατά προσέγγιση</h3>
+  <p>Οι δείκτες αντιστοιχούν σε κέντρα ευρύτερων περιοχών. Οι αναφορές δεν δείχνουν ζωντανές θέσεις, πλήθος ζώων ή πιθανότητα συνάντησης. Οι εικόνες είναι εικονογραφήσεις των ειδών.</p>
+  <p id="checked"></p>
+  <p><a href="https://github.com/spartakos87/attica-wildlife" target="_blank" rel="noopener noreferrer">Το έργο στο GitHub</a> · <a href="./sightings.json" download>Λήψη δεδομένων (JSON)</a></p>
+  <p class="credits">Χαρτογραφική απεικόνιση με ενδεικτικό ανάγλυφο και οδικούς άξονες. Ακτογραμμή από <a href="https://github.com/peterdsp/greece-prefectures-and-units" target="_blank" rel="noopener noreferrer">Petros Dhespollari</a> · <a href="./assets/geodata-license.txt" target="_blank" rel="noopener">MIT</a>. Προαιρετικό υπόβαθρο © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a> · <a href="./vendor/lucide-license.txt" target="_blank" rel="noopener">Lucide</a> · <a href="./assets/inter-license.txt" target="_blank" rel="noopener">Inter</a>.</p>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Ενεργοποίησε τη JavaScript για να χρησιμοποιήσεις τον χάρτη.</noscript>
+</body></html>
