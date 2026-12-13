@@ -22,6 +22,7 @@ const ordered=rows=>[...rows].sort((a,b)=>when(b).localeCompare(when(a))||b.publ
 const apiSource='https://raw.githubusercontent.com/spartakos87/attica-wildlife/main/sightings.json';
 let data,rows=[],map,markers,locations,street,streetActive=false,base='nature',timer,queryTimer;
 let chosen=new Set();
+let heat=false,heatLayer;
 const alias=t=>norm(t).split(' (')[0];
 const selected=k=>k==='all'?chosen.size===0:chosen.has(k);
 const active=()=>chosen.size>0||$('period').value!=='all'||!!$('query').value;
@@ -35,6 +36,8 @@ function getRows(){
  const q=norm($('query').value),period=$('period').value;
  let low='',high=today();
  if(period==='custom'){low=$('since').value;high=$('until').value||high}
+ else if(period==='month'){low=high.slice(0,7)+'-01'}
+ else if(period==='year'){low=high.slice(0,4)+'-01-01'}
  else if(period!=='all'){
   const d=new Date(high+'T00:00:00Z');
   if(period==='365'){
@@ -63,7 +66,7 @@ function readFilters(){
  $('query').value=Object.hasOwn(data.areas,area)?name(area):(p.get('q')||'');
  chosen=new Set(p.getAll('species').filter(k=>keys.includes(k)));
  if(chosen.size===4)chosen.clear();
- $('period').value=['7','30','90','365','custom'].includes(p.get('period'))?p.get('period'):'all';
+ $('period').value=['7','30','90','365','month','year','custom'].includes(p.get('period'))?p.get('period'):'all';
  for(const key of ['since','until'])$(key).value=p.get(key)||'';
 }
 function syncFilters(){
@@ -91,6 +94,8 @@ function makeControls(){
  $('period').onchange=()=>update(true);
  ['since','until'].forEach(id=>{$(id).max=today();$(id).onchange=()=>update(true)});
  $('sort').onchange=drawHistory;
+ $('heatToggle').onclick=()=>{heat=!heat;$('heatToggle').setAttribute('aria-pressed',String(heat));drawMap()};
+ $('statsToggle').onclick=()=>{$('statsBox').hidden=!$('statsBox').hidden;renderStats()};
  $('info').onclick=$('legend').onclick=()=>$('about').showModal();
  $('showFilters').onclick=()=>drawer(true);
  $('hideFilters').onclick=$('done').onclick=$('shade').onclick=()=>drawer(false);
@@ -123,7 +128,7 @@ function route(){
 }
 function update(refit){
  let subset;[subset,rows]=getRows();
- syncFilters();
+ syncFilters();renderStats();
  $('custom').hidden=$('period').value!=='custom';
  $('until').min=$('since').value;
  $('since').max=$('until').value||today();
@@ -148,12 +153,13 @@ function update(refit){
  if(nowHistory()){drawHistory();$('historyView').scrollTop=0}
  else if(refit){fitResults()}else{drawMap()}
 }
+function renderStats(){const el=$('statsBox');if(!el||el.hidden)return;const group=fn=>Object.entries(rows.reduce((o,r)=>{const k=fn(r);o[k]=(o[k]||0)+1;return o},Object.create(null))).sort((a,b)=>b[1]-a[1]);const sections=[['Είδος',group(r=>labels[r.species])],['Περιοχή',group(r=>name(r.area))],['Εποχή',group(r=>['Χειμώνας','Άνοιξη','Καλοκαίρι','Φθινόπωρο'][Math.floor((Number(when(r).slice(5,7))%12)/3)])]];el.innerHTML=sections.map(([t,items])=>'<h3>'+t+'</h3>'+items.map(([k,n])=>'<div>'+esc(k)+' · '+n+'</div>').join('')).join('')}
 function sourceLink(r){
  try{const u=new URL(r.url);if(u.protocol!=='https:')return '';return '<a rel="noopener noreferrer" target="_blank" href="'+esc(u.href)+'">'+esc(r.publisher)+' '+icon('ExternalLink')+'</a>'}catch{return ''}
 }
 function story(r,showPin=true){
  const date=(r.observed?'Εμφάνιση ':'Δημοσίευση ')+'<time datetime="'+when(r)+'">'+format(when(r))+'</time>';
- return '<article class="story"><div class="art-meta">'+round(r.species)+'<div><h3>'+labels[r.species]+' · '+esc(name(r.area))+'</h3><div class="meta">'+icon('CalendarDays')+date+'</div></div></div><p>'+esc(r.summary)+'</p><div class="source">'+sourceLink(r)+(showPin?'<button data-spot="'+esc(r.area)+'">'+icon('MapPin')+' Στον χάρτη</button>':'')+'</div></article>';
+ return '<article class="story"><div class="art-meta">'+round(r.species)+'<div><h3>'+labels[r.species]+' · '+esc(name(r.area))+'</h3><div class="meta">'+icon('CalendarDays')+date+'</div></div></div><p>'+esc(r.summary)+'</p><small>'+esc(r.confidence==='verified'?'Ελεγμένη τεκμηρίωση':r.confidence==='unverified'?'Ανεπιβεβαίωτη':'Αναφορά πηγής — μη ανεξάρτητα επαληθευμένη')+'</small><div class="source">'+sourceLink(r)+(showPin?'<button data-spot="'+esc(r.area)+'">'+icon('MapPin')+' Στον χάρτη</button>':'')+'</div></article>';
 }
 function linkSpots(container){
  container.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>{
@@ -277,6 +283,8 @@ function fitResults(areaIds=distinct(rows),zoom=false){
 function drawMap(){
  if(!map||!markers||!map.getZoom()||!data||nowHistory())return;
  markers.clearLayers();locations.clearLayers();
+ if(heatLayer)heatLayer.clearLayers();
+ if(heat){if(!heatLayer)heatLayer=L.layerGroup().addTo(map);for(const a of distinct(rows)){const n=rows.filter(r=>r.area===a).length;for(let i=3;i>=1;i--)L.circle(center(a),{radius:i*350+Math.sqrt(n)*180,stroke:false,fillColor:n>=5?'#e34a33':n>=3?'#f59e0b':'#22a06b',fillOpacity:.12,interactive:false}).addTo(heatLayer)}}
  const small=mobile.matches,z=map.getZoom();
  $('plus').disabled=z>=14;$('minus').disabled=z<=8.8;
  const toP=p=>map.project(p,z);
