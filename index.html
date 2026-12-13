@@ -20,6 +20,11 @@
 <script defer src="./vendor/leaflet.min.js"></script>
 <script defer src="./icons.js"></script>
 <script defer src="./app.js?v=20261213-5"></script>
+<style>
+#insights{position:fixed;inset:5vh auto auto 50%;transform:translateX(-50%);width:min(680px,92vw);max-height:88vh;overflow:auto;padding:20px;border:1px solid #bbb;border-radius:16px;background:var(--surface,#fff);color:#182c24}
+#insights button,#insights select{padding:8px;margin:4px;border:1px solid #aaa;border-radius:8px;background:#fff;color:#182c24}
+#insights table{width:100%;border-collapse:collapse;font-size:13px}#insights td,#insights th{padding:7px;border-bottom:1px solid #ddd;text-align:left}#insights progress{width:100%;accent-color:#287c50}#insights::backdrop{background:#0007}
+</style>
 </head>
 <body>
 <header>
@@ -27,7 +32,7 @@
  <nav aria-label="Πλοήγηση">
   <a href="#map" id="mapLink" aria-current="page"><i data-icon="Map"></i>Χάρτης</a>
   <a href="#history" id="historyLink"><i data-icon="History"></i>Ιστορικό</a>
- </nav>
+ <button id="openInsights" type="button" style="border:0;background:transparent;color:inherit;font:inherit">Στατιστικά</button></nav>
  <div class="right"><span class="sync" id="sync"></span><button class="info" id="info" aria-label="Πληροφορίες"><i data-icon="Info"></i><span>Πληροφορίες</span></button></div>
 </header>
 <main>
@@ -94,5 +99,27 @@
  </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
+<dialog id="insights"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Παρατηρητήριο Αττικής</h2><button id="closeInsights">Κλείσιμο</button></div>
+<p>Αριθμός καταγεγραμμένων αναφορών, όχι πληθυσμός ζώων.</p>
+<label>Χρονική εξέλιξη <select id="insightYear"></select></label><button id="applyYear">Προβολή στον χάρτη</button>
+<div id="insightCharts"></div>
+<h3>Εξαγωγή δεδομένων</h3><button data-export="csv">CSV</button><button data-export="geojson">GeoJSON</button><button data-export="json">JSON</button>
+<h3>Τα είδη</h3><details><summary>Λύκος · Canis lupus</summary><p>Κοινωνικό σαρκοφάγο, συχνά ζει σε οικογενειακές ομάδες.</p></details><details><summary>Αγριογούρουνο · Sus scrofa</summary><p>Παμφάγο θηλαστικό με μεγάλη προσαρμοστικότητα.</p></details><details><summary>Ελάφι · Cervus elaphus</summary><p>Φυτοφάγο θηλαστικό, χαρακτηριστικό είδος της Πάρνηθας.</p></details><details><summary>Αλεπού · Vulpes vulpes</summary><p>Ευπροσάρμοστο είδος που συναντάται και κοντά σε οικισμούς.</p></details>
+<p>Οι ημερομηνίες δημοσίευσης χρησιμοποιούνται όταν δεν είναι γνωστή η ημερομηνία παρατήρησης. Οι θέσεις είναι τα διαθέσιμα κέντρα περιοχών.</p></dialog>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const d=document.getElementById('insights'),y=document.getElementById('insightYear'),out=document.getElementById('insightCharts');
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let dataset;
+const names={wolf:'Λύκος',boar:'Αγριογούρουνο',deer:'Ελάφι',fox:'Αλεπού'};
+const date=r=>r.observed||r.published;
+function render(){const all=dataset.records,rs=all.filter(r=>!y.value||date(r).startsWith(y.value));const group=fn=>Object.entries(rs.reduce((o,r)=>{let k=fn(r);o[k]=(o[k]||0)+1;return o},Object.create(null))).sort((a,b)=>b[1]-a[1]);const bars=(title,items)=>'<h3>'+title+'</h3>'+items.map(([k,n])=>'<div style="display:grid;grid-template-columns: minmax(100px,1fr) 2fr 32px;gap:8px;align-items:center"><span>'+safe(k)+'</span><progress max="'+Math.max(1,...items.map(x=>x[1]))+'" value="'+n+'"></progress><span>'+n+'</span></div>').join('');
+out.innerHTML='<h3>'+rs.length+' αναφορές</h3>'+bars('Ανά είδος',group(r=>names[r.species]))+bars('Ανά περιοχή',group(r=>dataset.areas[r.area][0]))+bars('Ανά μήνα',group(r=>date(r).slice(5,7)).sort((a,b)=>a[0].localeCompare(b[0])))+bars('Ανά έτος',group(r=>date(r).slice(0,4)).sort((a,b)=>a[0].localeCompare(b[0])))}
+document.getElementById('openInsights').onclick=async()=>{d.showModal();out.textContent='Φόρτωση…';try{const res=await fetch('./sightings.json',{cache:'no-cache'});if(!res.ok)throw Error();dataset=await res.json();y.innerHTML='<option value="">Όλα τα έτη</option>'+[...new Set(dataset.records.map(r=>date(r).slice(0,4)))].sort().map(v=>'<option>'+safe(v)+'</option>').join('');render()}catch{out.textContent='Αδυναμία φόρτωσης δεδομένων.'}};
+document.getElementById('closeInsights').onclick=()=>d.close();y.onchange=()=>{if(dataset)render()};
+document.getElementById('applyYear').onclick=()=>{const p=new URLSearchParams();if(y.value){p.set('period','custom');p.set('since',y.value+'-01-01');p.set('until',y.value+'-12-31')}location.href=location.pathname+'?'+p+'#map';location.reload()};
+d.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>{if(!dataset)return;const rs=dataset.records.filter(r=>!y.value||date(r).startsWith(y.value));const f=b.dataset.export;let value;if(f==='csv'){const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/^[=+@-]/,"'<noscript>")+'"';value='\uFEFF'+[['id','species','area','observed','published','publisher','url','summary'],...rs.map(r=>[r.id,r.species,dataset.areas[r.area][0],r.observed,r.published,r.publisher,r.url,r.summary])].map(a=>a.map(q).join(',')).join('\r\n')}else if(f==='geojson'){value=JSON.stringify({type:'FeatureCollection',features:rs.map(r=>({type:'Feature',geometry:{type:'Point',coordinates:[dataset.areas[r.area][2],dataset.areas[r.area][1]]},properties:r}))},null,2)}else value=JSON.stringify({...dataset,records:rs},null,2);const u=URL.createObjectURL(new Blob([value],{type:f==='csv'?'text/csv':'application/json'}));const a=document.createElement('a');a.href=u;a.download='attica-wildlife.'+f;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+});
+</script>
 <noscript>Ενεργοποίησε τη JavaScript για να χρησιμοποιήσεις τον χάρτη.</noscript>
 </body></html>
