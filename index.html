@@ -26,14 +26,14 @@
  <a class="brand" href="#map" id="home"><img src="./assets/mark.svg" width="44" height="44" alt=""><span>Ίχνη Αττικής</span></a>
  <nav aria-label="Πλοήγηση">
   <a href="#map" id="mapLink" aria-current="page"><i data-icon="Map"></i>Χάρτης</a>
-  <a href="https://github.com/spartakos87/attica-wildlife/issues/new?template=sighting.yml" target="_blank" rel="noopener">Υποβολή</a><a href="#history" id="historyLink"><i data-icon="History"></i>Ιστορικό</a>
+  <a href="#history" id="historyLink"><i data-icon="History"></i>Ιστορικό</a>
  </nav>
  <div class="right"><span class="sync" id="sync"></span><button class="info" id="info" aria-label="Πληροφορίες"><i data-icon="Info"></i><span>Πληροφορίες</span></button></div>
 </header>
 <main>
  <section id="mapView" aria-label="Χάρτης αναφορών">
   <div id="map" aria-label="Διαδραστικός χάρτης της Αττικής"></div>
-  <div class="map-tools">
+  <div class="map-tools"><button id="heatToggle" type="button" title="Heatmap" aria-label="Heatmap" aria-pressed="false" style="font-size:11px;font-weight:bold;width:auto;padding:8px">Heatmap</button>
     <div class="zoom"><button id="plus" title="Μεγέθυνση" aria-label="Μεγέθυνση"><i data-icon="Plus"></i></button><button id="minus" title="Σμίκρυνση" aria-label="Σμίκρυνση"><i data-icon="Minus"></i></button></div>
     <button id="fit" title="Προβολή όλων των αποτελεσμάτων" aria-label="Προβολή όλων των αποτελεσμάτων"><i data-icon="Scan"></i></button>
     <button id="layer" aria-expanded="false" title="Υπόβαθρο χάρτη" aria-label="Υπόβαθρο χάρτη"><i data-icon="Layers3"></i></button>
@@ -64,7 +64,7 @@
    <div class="flex period-head"><h2>Χρονική περίοδος</h2><button class="text reset" id="reset" hidden>Επαναφορά</button></div>
    <label class="field period"><i data-icon="CalendarDays"></i><select id="period" aria-label="Χρονική περίοδος"><option value="all">Όλο το ιστορικό</option><option value="7">Τελευταίες 7 ημέρες</option><option value="30">Τελευταίες 30 ημέρες</option><option value="90">Τελευταίες 90 ημέρες</option><option value="365">Τελευταίοι 12 μήνες</option><option value="month">Τρέχων μήνας</option><option value="year">Τρέχον έτος</option><option value="custom">Επιλογή ημερομηνιών</option></select><i data-icon="ChevronDown"></i></label>
    <div id="custom" hidden><label>Από<input id="since" type="date"></label><label>Έως<input id="until" type="date"></label></div>
-   <div class="recent"><button class="text" id="heatToggle" type="button">Heatmap</button> · <button class="text" id="statsToggle" type="button">Στατιστικά</button><div id="statsBox" hidden></div>
+   <div class="recent"><button class="text" id="statsToggle" type="button">Στατιστικά</button><div id="statsBox" hidden></div>
     <div class="flex"><h2>Πρόσφατες αναφορές</h2><a href="#history" class="text">Προβολή όλων</a></div>
     <div id="recentRows"></div>
    </div>
