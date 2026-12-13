@@ -120,6 +120,11 @@
       "Κερατσίνι",
       37.963,
       23.619
+    ],
+    "tat": [
+      "Τατόι",
+      38.16,
+      23.8
     ]
   },
   "records": [
@@ -154,26 +159,6 @@
       "summary": "Ελάφι καταγράφηκε να περπατά στο χιόνι κοντά στη λίμνη Μπελέτσι."
     },
     {
-      "id": "2026-12-03-par-wolf",
-      "area": "par",
-      "species": "wolf",
-      "observed": "2026-12-03",
-      "published": "2026-12-07",
-      "publisher": "Newsbomb",
-      "url": "https://www.newsbomb.gr/ellada/story/1781478/parnitha-lykos-kai-elafi-kanoun-volta-se-katoikimeni-perioxi",
-      "summary": "Κάμερα κατέγραψε λύκο το πρωί κοντά σε κατοικίες στις παρυφές της Πάρνηθας."
-    },
-    {
-      "id": "2026-12-03-par-deer",
-      "area": "par",
-      "species": "deer",
-      "observed": "2026-12-03",
-      "published": "2026-12-07",
-      "publisher": "Newsbomb",
-      "url": "https://www.newsbomb.gr/ellada/story/1781478/parnitha-lykos-kai-elafi-kanoun-volta-se-katoikimeni-perioxi",
-      "summary": "Ελάφι πέρασε το βράδυ μπροστά από την ίδια κάμερα που είχε καταγράψει έναν λύκο το πρωί."
-    },
-    {
       "id": "2026-12-06-ili-fox",
       "area": "ili",
       "species": "fox",
@@ -204,6 +189,26 @@
       "summary": "Βίντεο δείχνει ομάδα ελαφιών σε χαμηλότερο υψόμετρο στο βουνό."
     },
     {
+      "id": "2026-12-03-par-wolf",
+      "area": "par",
+      "species": "wolf",
+      "observed": "2026-12-03",
+      "published": "2026-12-07",
+      "publisher": "Newsbomb",
+      "url": "https://www.newsbomb.gr/ellada/story/1781478/parnitha-lykos-kai-elafi-kanoun-volta-se-katoikimeni-perioxi",
+      "summary": "Κάμερα κατέγραψε λύκο το πρωί κοντά σε κατοικίες στις παρυφές της Πάρνηθας."
+    },
+    {
+      "id": "2026-12-03-par-deer",
+      "area": "par",
+      "species": "deer",
+      "observed": "2026-12-03",
+      "published": "2026-12-07",
+      "publisher": "Newsbomb",
+      "url": "https://www.newsbomb.gr/ellada/story/1781478/parnitha-lykos-kai-elafi-kanoun-volta-se-katoikimeni-perioxi",
+      "summary": "Ελάφι πέρασε το βράδυ μπροστά από την ίδια κάμερα που είχε καταγράψει έναν λύκο το πρωί."
+    },
+    {
       "id": "2026-10-19-ath-fox",
       "area": "ath",
       "species": "fox",
@@ -222,16 +227,6 @@
       "publisher": "iRafina",
       "url": "https://www.irafina.gr/rafina-nea-emfanisi-agriogourounon-olokliri-oikogeneia-ekove-voltes-se-kentriko-dromo-vinteo/",
       "summary": "Κάτοικος κατέγραψε οικογένεια αγριογούρουνων σε κεντρικό σημείο του οικισμού."
-    },
-    {
-      "id": "2026-09-06-thra-boar",
-      "area": "thra",
-      "species": "boar",
-      "observed": "2026-09-06",
-      "published": "2026-10-03",
-      "publisher": "n.p. production",
-      "url": "https://www.youtube.com/watch?v=_PFchXsqIqo",
-      "summary": "Ομάδα αγριογούρουνων καταγράφηκε το πρωί σε κεντρικό δρόμο των Θρακομακεδόνων."
     },
     {
       "id": "2026-10-01-dio-boar",
@@ -274,6 +269,16 @@
       "summary": "Αλεπού εθεάθη να περνά από δρόμο σε κήπο πολυκατοικίας."
     },
     {
+      "id": "2026-09-17-par-deer",
+      "area": "par",
+      "species": "deer",
+      "observed": null,
+      "published": "2026-09-17",
+      "publisher": "Athens Magazine",
+      "url": "https://www.athensmagazine.gr/article/videos/parnitha-i-magiki-stigmi-pou-ena-epivlitiko-elafi-diasxizei-ton-dromo-vinteo/",
+      "summary": "Οδηγός βιντεοσκόπησε αρσενικό ελάφι να περνά τον δρόμο μπροστά από σταματημένο αυτοκίνητο στην Πάρνηθα."
+    },
+    {
       "id": "2026-09-15-fyli-wolf",
       "area": "fyli",
       "species": "wolf",
@@ -294,14 +299,14 @@
       "summary": "Μικρή αλεπού εμφανίστηκε σε γειτονιά στο Δαφνί και ανέβηκε σε σταθμευμένα αυτοκίνητα."
     },
     {
-      "id": "2026-08-23-kall-boar",
-      "area": "kall",
+      "id": "2026-09-06-thra-boar",
+      "area": "thra",
       "species": "boar",
-      "observed": "2026-08-23",
-      "published": "2026-08-27",
-      "publisher": "iRafina",
-      "url": "https://www.irafina.gr/kallitechnoupoli-rafinas-kopadi-agriogourouna-dieschise-kentrikous-dromous-vinteo/",
-      "summary": "Κοπάδι αγριογούρουνων διέσχισε δρόμους του οικισμού μετά τα μεσάνυχτα."
+      "observed": "2026-09-06",
+      "published": "2026-10-03",
+      "publisher": "n.p. production",
+      "url": "https://www.youtube.com/watch?v=_PFchXsqIqo",
+      "summary": "Ομάδα αγριογούρουνων καταγράφηκε το πρωί σε κεντρικό δρόμο των Θρακομακεδόνων."
     },
     {
       "id": "2026-08-26-petr-boar",
@@ -312,6 +317,16 @@
       "publisher": "Πρώτο Θέμα",
       "url": "https://www.protothema.gr/greece/article/1869587/agriogourouna-emfanistikan-se-polusuhnasto-simeio-stin-petroupoli-deite-video/AMP/",
       "summary": "Οικογένεια αγριογούρουνων αναζητούσε τροφή κοντά σε χώρο εστίασης."
+    },
+    {
+      "id": "2026-08-23-kall-boar",
+      "area": "kall",
+      "species": "boar",
+      "observed": "2026-08-23",
+      "published": "2026-08-27",
+      "publisher": "iRafina",
+      "url": "https://www.irafina.gr/kallitechnoupoli-rafinas-kopadi-agriogourouna-dieschise-kentrikous-dromous-vinteo/",
+      "summary": "Κοπάδι αγριογούρουνων διέσχισε δρόμους του οικισμού μετά τα μεσάνυχτα."
     },
     {
       "id": "2026-08-20-raf-fox",
@@ -364,6 +379,16 @@
       "summary": "Μια μικρή αλεπού μπήκε σε εστιατόριο στην παραλιακή ζώνη της Γλυφάδας."
     },
     {
+      "id": "2026-04-17-tat-wolf",
+      "area": "tat",
+      "species": "wolf",
+      "observed": null,
+      "published": "2026-04-17",
+      "publisher": "Kynigesia",
+      "url": "https://www.kynigesia.gr/perivallon/lykos-me-kolaro-se-tet-a-tet-me-peripatiti-stin-parnitha-vinteo/",
+      "summary": "Βίντεο από το Τατόι δείχνει ζώο που η πηγή αναγνωρίζει ως λύκο να πλησιάζει περιπατητή."
+    },
+    {
       "id": "2026-04-13-ek-boar",
       "area": "ek",
       "species": "boar",
@@ -402,6 +427,26 @@
       "publisher": "NewsIT",
       "url": "https://www.newsit.gr/ellada/ena-entyposiako-elafi-kovei-voltes-sti-varympompi-vinteo-apo-ton-peripato-tou-zoou-mprosta-apo-spitia/4593362/",
       "summary": "Αρσενικό ελάφι με μεγάλα κέρατα πέρασε από δρόμους και χωράφια στη Βαρυμπόμπη."
+    },
+    {
+      "id": "2026-01-30-ath-fox",
+      "area": "ath",
+      "species": "fox",
+      "observed": "2026-01-30",
+      "published": "2026-01-30",
+      "publisher": "LiFO",
+      "url": "https://www.lifo.gr/lifoland/its-viral/alepoy-mpike-sto-proedriko-megaro-stin-irodoy-attikoy",
+      "summary": "Αλεπού καταγράφηκε να περνά από την περιοχή του Παναθηναϊκού Σταδίου τα ξημερώματα."
+    },
+    {
+      "id": "2026-01-20-ath-fox",
+      "area": "ath",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-01-20",
+      "publisher": "Πρώτο Θέμα",
+      "url": "https://www.protothema.gr/greece/article/1760532/alepou-emfanistike-na-kanei-voltes-sto-pagrati/",
+      "summary": "Περαστικοί κατέγραψαν αλεπού να κινείται το μεσημέρι σε δρόμους του Παγκρατίου."
     },
     {
       "id": "2025-10-16-ipp-wolf",
