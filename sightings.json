@@ -1,0 +1,497 @@
+{
+  "checked": "2026-12-13",
+  "areas": {
+    "ano": [
+      "Άνω Λιόσια",
+      38.084,
+      23.694
+    ],
+    "peir": [
+      "Πειραιάς",
+      37.945,
+      23.648
+    ],
+    "ipp": [
+      "Ιπποκράτειος Πολιτεία",
+      38.21,
+      23.817
+    ],
+    "ili": [
+      "Ηλιούπολη",
+      37.932,
+      23.756
+    ],
+    "ath": [
+      "Αθήνα",
+      37.979,
+      23.728
+    ],
+    "par": [
+      "Πάρνηθα",
+      38.168,
+      23.726
+    ],
+    "kall": [
+      "Καλλιτεχνούπολη",
+      38.035,
+      23.975
+    ],
+    "dio": [
+      "Διόνυσος",
+      38.104,
+      23.881
+    ],
+    "vout": [
+      "Νέος Βουτζάς",
+      38.056,
+      23.982
+    ],
+    "fyli": [
+      "Φυλή (Χασιά)",
+      38.103,
+      23.669
+    ],
+    "ali": [
+      "Άλιμος",
+      37.91,
+      23.724
+    ],
+    "chai": [
+      "Χαϊδάρι",
+      38.012,
+      23.663
+    ],
+    "thra": [
+      "Θρακομακεδόνες",
+      38.134,
+      23.757
+    ],
+    "petr": [
+      "Πετρούπολη",
+      38.042,
+      23.686
+    ],
+    "raf": [
+      "Ραφήνα",
+      38.023,
+      24.006
+    ],
+    "mara": [
+      "Μαραθώνας",
+      38.151,
+      23.962
+    ],
+    "gly": [
+      "Γλυφάδα",
+      37.866,
+      23.758
+    ],
+    "ek": [
+      "Εκάλη",
+      38.11,
+      23.835
+    ],
+    "var": [
+      "Βαρυμπόμπη",
+      38.126,
+      23.796
+    ],
+    "aig": [
+      "Αιγάλεω",
+      37.993,
+      23.681
+    ],
+    "mand": [
+      "Μάνδρα",
+      38.067,
+      23.501
+    ],
+    "lav": [
+      "Λαύριο",
+      37.715,
+      24.054
+    ],
+    "meg": [
+      "Μέγαρα",
+      37.996,
+      23.344
+    ],
+    "ker": [
+      "Κερατσίνι",
+      37.963,
+      23.619
+    ]
+  },
+  "records": [
+    {
+      "id": "2026-12-12-ano-wolf",
+      "area": "ano",
+      "species": "wolf",
+      "observed": null,
+      "published": "2026-12-12",
+      "publisher": "Πρώτο Θέμα",
+      "url": "https://www.protothema.gr/greece/article/1926119/lukos-emfanistike-sta-ano-liosia-deite-video/",
+      "summary": "Κάτοικοι ανέφεραν λύκο που κινούνταν κοντά σε σπίτια και αυλές."
+    },
+    {
+      "id": "2026-12-10-peir-fox",
+      "area": "peir",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-12-10",
+      "publisher": "Athens Magazine",
+      "url": "https://www.athensmagazine.gr/article/videos/aprosmenos-episkeptis-ston-peiraia-alepou-emfanistike-mesa-sti-nixta-se-katoikimeni-perioxi/",
+      "summary": "Νυχτερινό βίντεο από όχημα δείχνει αλεπού να περνά από το πεζοδρόμιο στον δρόμο. Η περιοχή αναφέρεται στη λεζάντα του βίντεο."
+    },
+    {
+      "id": "2026-12-07-ipp-deer",
+      "area": "ipp",
+      "species": "deer",
+      "observed": null,
+      "published": "2026-12-07",
+      "publisher": "CNN Greece",
+      "url": "https://www.cnn.gr/ellada/story/565798/elafi-emfanistike-stin-katalefki-limni-beletsi-stin-ippokrateio-politeia-deite-vinteo",
+      "summary": "Ελάφι καταγράφηκε να περπατά στο χιόνι κοντά στη λίμνη Μπελέτσι."
+    },
+    {
+      "id": "2026-12-03-par-wolf",
+      "area": "par",
+      "species": "wolf",
+      "observed": "2026-12-03",
+      "published": "2026-12-07",
+      "publisher": "Newsbomb",
+      "url": "https://www.newsbomb.gr/ellada/story/1781478/parnitha-lykos-kai-elafi-kanoun-volta-se-katoikimeni-perioxi",
+      "summary": "Κάμερα κατέγραψε λύκο το πρωί κοντά σε κατοικίες στις παρυφές της Πάρνηθας."
+    },
+    {
+      "id": "2026-12-03-par-deer",
+      "area": "par",
+      "species": "deer",
+      "observed": "2026-12-03",
+      "published": "2026-12-07",
+      "publisher": "Newsbomb",
+      "url": "https://www.newsbomb.gr/ellada/story/1781478/parnitha-lykos-kai-elafi-kanoun-volta-se-katoikimeni-perioxi",
+      "summary": "Ελάφι πέρασε το βράδυ μπροστά από την ίδια κάμερα που είχε καταγράψει έναν λύκο το πρωί."
+    },
+    {
+      "id": "2026-12-06-ili-fox",
+      "area": "ili",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-12-06",
+      "publisher": "Flash.gr",
+      "url": "https://www.flash.gr/alepou-kovei-voltes-stin-plateia-anexartisias-stin-ilioupoli-1656172",
+      "summary": "Συνεργείο του Flash κατέγραψε αλεπού να κινείται γύρω από πλατεία της Ηλιούπολης."
+    },
+    {
+      "id": "2026-12-05-ath-fox",
+      "area": "ath",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-12-05",
+      "publisher": "Athens Magazine",
+      "url": "https://www.athensmagazine.gr/article/videos/den-tha-pistepsete-poios-episkeptis-ekane-volta-stous-dromous-tis-athinas-ta-ximeromata-exei-ginei-viral-video/",
+      "summary": "Αλεπού καταγράφηκε τα ξημερώματα ανάμεσα σε παρκαρισμένα οχήματα στο Κουκάκι."
+    },
+    {
+      "id": "2026-12-04-par-deer",
+      "area": "par",
+      "species": "deer",
+      "observed": null,
+      "published": "2026-12-04",
+      "publisher": "Alpha TV",
+      "url": "https://www.alphatv.gr/koinonia/vinteo-panemorfa-elafia-stin-parnitha/",
+      "summary": "Βίντεο δείχνει ομάδα ελαφιών σε χαμηλότερο υψόμετρο στο βουνό."
+    },
+    {
+      "id": "2026-10-19-ath-fox",
+      "area": "ath",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-10-19",
+      "publisher": "Alpha TV",
+      "url": "https://www.alphatv.gr/koinonia/vinteo-alepou-kanei-voltes-sto-kentro-tis-athinas/",
+      "summary": "Βίντεο δείχνει μια αλεπού να κινείται στη Σταδίου, στο κέντρο της Αθήνας."
+    },
+    {
+      "id": "2026-10-15-kall-boar",
+      "area": "kall",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-10-15",
+      "publisher": "iRafina",
+      "url": "https://www.irafina.gr/rafina-nea-emfanisi-agriogourounon-olokliri-oikogeneia-ekove-voltes-se-kentriko-dromo-vinteo/",
+      "summary": "Κάτοικος κατέγραψε οικογένεια αγριογούρουνων σε κεντρικό σημείο του οικισμού."
+    },
+    {
+      "id": "2026-09-06-thra-boar",
+      "area": "thra",
+      "species": "boar",
+      "observed": "2026-09-06",
+      "published": "2026-10-03",
+      "publisher": "n.p. production",
+      "url": "https://www.youtube.com/watch?v=_PFchXsqIqo",
+      "summary": "Ομάδα αγριογούρουνων καταγράφηκε το πρωί σε κεντρικό δρόμο των Θρακομακεδόνων."
+    },
+    {
+      "id": "2026-10-01-dio-boar",
+      "area": "dio",
+      "species": "boar",
+      "observed": "2026-10-01",
+      "published": "2026-10-01",
+      "publisher": "Newsbomb",
+      "url": "https://www.newsbomb.gr/ellada/story/1767053/kopadi-agriogoyrounon-sti-leoforo-thiseos-ston-dionyso",
+      "summary": "Οδηγοί συνάντησαν αγριογούρουνα δίπλα στο οδόστρωμα νωρίς το πρωί."
+    },
+    {
+      "id": "2026-09-26-vout-boar",
+      "area": "vout",
+      "species": "boar",
+      "observed": "2026-09-26",
+      "published": "2026-09-27",
+      "publisher": "iRafina",
+      "url": "https://www.irafina.gr/rafina-epelasi-apo-kopadi-me-agriogourouna-stin-1i-eisodo-tou-neou-voutza-vinteo/",
+      "summary": "Βραδινή καταγραφή κοπαδιού που κινούνταν ανάμεσα στον δρόμο και σε οικόπεδα."
+    },
+    {
+      "id": "2026-09-17-fyli-wolf",
+      "area": "fyli",
+      "species": "wolf",
+      "observed": null,
+      "published": "2026-09-17",
+      "publisher": "ΤΑ ΝΕΑ",
+      "url": "https://www.tanea.gr/2026/09/17/greece/tromos-sti-xasia-ageles-lykon-katevainoun-stis-geitonies-exoun-faei-pano-apo-10-skylia/",
+      "summary": "Ρεπορτάζ παρουσιάζει αγέλη λύκων σε δρόμο της Χασιάς. Η καταγραφή διαφέρει από το βίντεο του μοναχικού ζώου στην παιδική χαρά."
+    },
+    {
+      "id": "2026-09-17-ali-fox",
+      "area": "ali",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-09-17",
+      "publisher": "notia.gr",
+      "url": "https://www.notia.gr/2026/09/%CE%AC%CE%BB%CE%B9%CE%BC%CE%BF%CF%82-%CE%B1%CE%BB%CE%B5%CF%80%CE%BF%CF%8D-%CF%84%CF%81%CE%B9%CE%B3%CF%85%CF%81%CE%BD%CE%AC-%CF%83%CF%84%CE%BF%CF%85%CF%82-%CE%B4%CF%81%CF%8C%CE%BC%CE%BF%CF%85%CF%82/",
+      "summary": "Αλεπού εθεάθη να περνά από δρόμο σε κήπο πολυκατοικίας."
+    },
+    {
+      "id": "2026-09-15-fyli-wolf",
+      "area": "fyli",
+      "species": "wolf",
+      "observed": null,
+      "published": "2026-09-15",
+      "publisher": "Πρώτο Θέμα",
+      "url": "https://www.protothema.gr/greece/article/1879328/lukos-katevike-se-paidiki-hara-sti-fuli-deite-video/",
+      "summary": "Λύκος καταγράφηκε κοντά σε παιδική χαρά. Απομακρύνθηκε όταν πλησίασε αυτοκίνητο."
+    },
+    {
+      "id": "2026-09-08-chai-fox",
+      "area": "chai",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-09-08",
+      "publisher": "LiFO",
+      "url": "https://www.lifo.gr/lifoland/its-viral/haidari-alepoydaki-kanei-boltes-sto-dafni-kai-skarfalonei-pano-se-aytokinita",
+      "summary": "Μικρή αλεπού εμφανίστηκε σε γειτονιά στο Δαφνί και ανέβηκε σε σταθμευμένα αυτοκίνητα."
+    },
+    {
+      "id": "2026-08-23-kall-boar",
+      "area": "kall",
+      "species": "boar",
+      "observed": "2026-08-23",
+      "published": "2026-08-27",
+      "publisher": "iRafina",
+      "url": "https://www.irafina.gr/kallitechnoupoli-rafinas-kopadi-agriogourouna-dieschise-kentrikous-dromous-vinteo/",
+      "summary": "Κοπάδι αγριογούρουνων διέσχισε δρόμους του οικισμού μετά τα μεσάνυχτα."
+    },
+    {
+      "id": "2026-08-26-petr-boar",
+      "area": "petr",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-08-26",
+      "publisher": "Πρώτο Θέμα",
+      "url": "https://www.protothema.gr/greece/article/1869587/agriogourouna-emfanistikan-se-polusuhnasto-simeio-stin-petroupoli-deite-video/AMP/",
+      "summary": "Οικογένεια αγριογούρουνων αναζητούσε τροφή κοντά σε χώρο εστίασης."
+    },
+    {
+      "id": "2026-08-20-raf-fox",
+      "area": "raf",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-08-20",
+      "publisher": "RPN",
+      "url": "https://rpn.gr/rafina-alepoy-eftase-mechri-ti-thalassa-stis-marikes/",
+      "summary": "Αλεπού έφτασε μέχρι το νερό στην παραλία Μαρίκες της Ραφήνας."
+    },
+    {
+      "id": "2026-07-10-chai-boar",
+      "area": "chai",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-07-10",
+      "publisher": "Athens Magazine",
+      "url": "https://www.athensmagazine.gr/article/videos/agriogourouna-kovoun-voltes-exo-apo-polikatoikia-sto-xaidari/",
+      "summary": "Βίντεο δείχνει μικρά και μεγάλα αγριογούρουνα ανάμεσα σε πολυκατοικίες τη νύχτα."
+    },
+    {
+      "id": "2026-06-30-vout-boar",
+      "area": "vout",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-06-30",
+      "publisher": "RPN",
+      "url": "https://rpn.gr/oikogeneiaki-volta-agriogoyroynon-ston-neo-voytza-kato-apo/",
+      "summary": "Κάτοικος βιντεοσκόπησε ομάδα αγριογούρουνων με μικρά σε βραδινή διαδρομή."
+    },
+    {
+      "id": "2026-06-10-mara-boar",
+      "area": "mara",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-06-10",
+      "publisher": "Anatolika24",
+      "url": "https://anatolika24.gr/35366/marathonas-agriogourouno-ekane-volta-mprosta-apo-to-ekklisaki-tis-agias-marinas-vinteo/",
+      "summary": "Αγριογούρουνο καταγράφηκε να τρέχει σε παραλιακό δρόμο στην ευρύτερη περιοχή του Μαραθώνα."
+    },
+    {
+      "id": "2026-05-20-gly-fox",
+      "area": "gly",
+      "species": "fox",
+      "observed": "2026-05-20",
+      "published": "2026-05-21",
+      "publisher": "Athens Voice",
+      "url": "https://www.athensvoice.gr/epikairotita/ellada/964874/glufada-mikri-alepou-hathike-kai-bike-se-estiatorio-tis-paraliakis/app/?api-id=964874",
+      "summary": "Μια μικρή αλεπού μπήκε σε εστιατόριο στην παραλιακή ζώνη της Γλυφάδας."
+    },
+    {
+      "id": "2026-04-13-ek-boar",
+      "area": "ek",
+      "species": "boar",
+      "observed": "2026-04-13",
+      "published": "2026-04-13",
+      "publisher": "Πρώτο Θέμα",
+      "url": "https://www.protothema.gr/greece/article/1802464/megalo-agriogourouno-kanei-voltes-koda-ston-iero-nao-agias-marinas-stin-ekali-deite-video/",
+      "summary": "Δύο αγριογούρουνα έβοσκαν στην άκρη του δρόμου το μεσημέρι της Δευτέρας του Πάσχα."
+    },
+    {
+      "id": "2026-03-20-thra-wolf",
+      "area": "thra",
+      "species": "wolf",
+      "observed": "2026-03-20",
+      "published": "2026-03-23",
+      "publisher": "CNN Greece",
+      "url": "https://www.cnn.gr/ellada/story/525349/anisyxia-stous-thrakomakedones-gia-lyko-pou-kineitai-anenoxlitos-dipla-se-spitia",
+      "summary": "Περαστικοί βιντεοσκόπησαν λύκο κοντά σε κατοικίες αργά το βράδυ."
+    },
+    {
+      "id": "2026-02-23-ek-boar",
+      "area": "ek",
+      "species": "boar",
+      "observed": "2026-02-23",
+      "published": "2026-02-23",
+      "publisher": "ΣΚΑΪ",
+      "url": "https://www.skai.gr/index.php/news/pet-stories/ekali-agriogourouna-tin-kathara-deytera-fotografies",
+      "summary": "Αναγνώστης φωτογράφισε αγριογούρουνα που αναζητούσαν τροφή την Καθαρά Δευτέρα."
+    },
+    {
+      "id": "2026-02-04-var-deer",
+      "area": "var",
+      "species": "deer",
+      "observed": "2026-02-04",
+      "published": "2026-02-05",
+      "publisher": "NewsIT",
+      "url": "https://www.newsit.gr/ellada/ena-entyposiako-elafi-kovei-voltes-sti-varympompi-vinteo-apo-ton-peripato-tou-zoou-mprosta-apo-spitia/4593362/",
+      "summary": "Αρσενικό ελάφι με μεγάλα κέρατα πέρασε από δρόμους και χωράφια στη Βαρυμπόμπη."
+    },
+    {
+      "id": "2025-10-16-ipp-wolf",
+      "area": "ipp",
+      "species": "wolf",
+      "observed": null,
+      "published": "2025-10-16",
+      "publisher": "Πρώτο Θέμα",
+      "url": "https://www.protothema.gr/greece/article/1711439/ageli-lukon-emfanistike-stin-ippokrateio-politeia-anisuhoun-oi-katoikoi/",
+      "summary": "Κάμερα κατέγραψε αγέλη μέσα στον οικισμό. Δεύτερο βίντεο του ρεπορτάζ δείχνει λύκο κοντά στη λίμνη."
+    },
+    {
+      "id": "2025-10-16-ipp-deer",
+      "area": "ipp",
+      "species": "deer",
+      "observed": null,
+      "published": "2025-10-16",
+      "publisher": "Πρώτο Θέμα",
+      "url": "https://www.protothema.gr/greece/article/1711439/ageli-lukon-emfanistike-stin-ippokrateio-politeia-anisuhoun-oi-katoikoi/",
+      "summary": "Σε δεύτερο βίντεο του ρεπορτάζ φαίνεται ελάφι να μπαίνει στη λίμνη ενώ το ακολουθεί λύκος."
+    },
+    {
+      "id": "2025-09-22-aig-fox",
+      "area": "aig",
+      "species": "fox",
+      "observed": null,
+      "published": "2025-09-22",
+      "publisher": "Pelop.gr",
+      "url": "https://pelop.gr/alepoudes-ekanan-volta-sto-aigaleo-vinteo/",
+      "summary": "Κάτοικος κατέγραψε δύο αλεπούδες κοντά σε παρκαρισμένα οχήματα."
+    },
+    {
+      "id": "2024-04-21-mand-wolf",
+      "area": "mand",
+      "species": "wolf",
+      "observed": "2024-04-21",
+      "published": "2024-04-21",
+      "publisher": "iHunt",
+      "url": "https://ihunt.gr/trochaio-me-lyko-sto-palio-skopeytirio-sti-mandra-video/",
+      "summary": "Διερχόμενος εντόπισε θηλυκό λύκο έπειτα από τροχαίο στην περιοχή της Μάνδρας."
+    },
+    {
+      "id": "2022-12-05-lav-boar",
+      "area": "lav",
+      "species": "boar",
+      "observed": null,
+      "published": "2022-12-05",
+      "publisher": "iefimerida",
+      "url": "https://www.iefimerida.gr/ellada/layrio-ageli-agriogoyroynon-binteo",
+      "summary": "Οδηγός κατέγραψε αγριογούρουνα να περνούν από τον δρόμο προς ένα χωράφι."
+    },
+    {
+      "id": "2022-10-19-gly-fox",
+      "area": "gly",
+      "species": "fox",
+      "observed": null,
+      "published": "2022-10-19",
+      "publisher": "Flash.gr",
+      "url": "https://www.flash.gr/alepou-vgike-volta-stin-plateia-tis-glyfadas-vid-864086",
+      "summary": "Αλεπού καταγράφηκε σε βραδινή διαδρομή γύρω από πλατεία της Γλυφάδας."
+    },
+    {
+      "id": "2021-12-12-meg-wolf",
+      "area": "meg",
+      "species": "wolf",
+      "observed": null,
+      "published": "2021-12-12",
+      "publisher": "Kynigesia",
+      "url": "https://www.kynigesia.gr/epikairotita/lykoi-stin-attiki-nea-emfanisi-sta-megara-deite-to-vinteo/",
+      "summary": "Τοπική καταγραφή αναφέρει λύκο εντός του οικισμού, κοντά στον περιφερειακό δρόμο."
+    },
+    {
+      "id": "2021-12-06-ker-fox",
+      "area": "ker",
+      "species": "fox",
+      "observed": null,
+      "published": "2021-12-06",
+      "publisher": "Piraeus Press",
+      "url": "https://piraeuspress.gr/piraeus/b-piraeus/keratsini/525595/pireas-alepou-kovi-voltes-se-gipedo-podosferou-vinteo/",
+      "summary": "Αλεπού εμφανίστηκε σε γήπεδο ποδοσφαίρου κατά τη διάρκεια αγώνα."
+    },
+    {
+      "id": "2019-11-17-thra-deer",
+      "area": "thra",
+      "species": "deer",
+      "observed": "2019-11-17",
+      "published": "2019-11-18",
+      "publisher": "in.gr",
+      "url": "https://www.in.gr/2019/11/18/go-fun/perierga/elafi-katevike-apo-tin-parnitha-kai-ekane-volta-se-ayles-stous-thrakomakedones/",
+      "summary": "Αρσενικό ελάφι πέρασε από κήπους σπιτιών και στάθηκε για να βοσκήσει."
+    }
+  ]
+}
