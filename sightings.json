@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "areas": {
     "ano": [
       "Άνω Λιόσια",
@@ -129,6 +129,16 @@
   },
   "records": [
     {
+      "id": "2026-12-13-fyli-wolf",
+      "area": "fyli",
+      "species": "wolf",
+      "observed": null,
+      "published": "2026-12-13",
+      "publisher": "Δυτική Όχθη",
+      "url": "https://doxthi.gr/chasia-entopistike-kai-simanthike-apo-tin-kallisto-i-lykaina-pou-skorpize-ton-tromo-sta-adespota-einai-i-archigos-kai-parakoloutheitai-oli-i-ageli/",
+      "summary": "Σύμφωνα με τη Δυτική Όχθη, επιστήμονες της οργάνωσης «Καλλιστώ» εντόπισαν λύκαινα στη Χασιά και της τοποθέτησαν κολάρο δορυφορικής παρακολούθησης."
+    },
+    {
       "id": "2026-12-12-ano-wolf",
       "area": "ano",
       "species": "wolf",
@@ -137,6 +147,16 @@
       "publisher": "Πρώτο Θέμα",
       "url": "https://www.protothema.gr/greece/article/1926119/lukos-emfanistike-sta-ano-liosia-deite-video/",
       "summary": "Κάτοικοι ανέφεραν λύκο που κινούνταν κοντά σε σπίτια και αυλές."
+    },
+    {
+      "id": "2026-12-11-peir-fox",
+      "area": "peir",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-12-11",
+      "publisher": "Κανάλι Ένα 90,4",
+      "url": "https://www.kanaliena.gr/oi-alepoudes-tou-karaiskaki/",
+      "summary": "Η διοίκηση αθλητικών εγκαταστάσεων στον Πειραιά ανέφερε σε επιστολή ότι δύο αλεπούδες καταγράφηκαν από κάμερες εντός και γύρω από τις εγκαταστάσεις."
     },
     {
       "id": "2026-12-10-peir-fox",
