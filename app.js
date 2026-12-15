@@ -102,7 +102,7 @@ function makeControls(){
  $('mobileSearch').onclick=()=>{drawer(true);$('query').focus()};
  $('mobileSummary').onclick=()=>{location.hash='history'};
  document.querySelectorAll('dialog').forEach(d=>{
-  d.querySelector('.close').onclick=()=>d.close();
+  d.querySelectorAll('.close').forEach(button=>button.onclick=()=>d.close());
   d.addEventListener('click',e=>{if(e.target===d&&!(e.clientX>=d.getBoundingClientRect().left&&e.clientX<=d.getBoundingClientRect().right&&e.clientY>=d.getBoundingClientRect().top&&e.clientY<=d.getBoundingClientRect().bottom))d.close()});
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){drawer(false);layers(false)}});
@@ -379,7 +379,9 @@ async function start(){
   setInterval(refreshData,3600000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data.checked<today())refreshData()});
  }catch(err){
-  console.error(err);$('empty').textContent='Δεν φορτώθηκε το ιστορικό. Ανανέωσε τη σελίδα.';$('empty').hidden=false;
+  console.error(err);
+  $('empty').textContent=data?'Δεν ολοκληρώθηκε η εκκίνηση του χάρτη. Ανανέωσε τη σελίδα.':'Δεν φορτώθηκε το ιστορικό. Ανανέωσε τη σελίδα.';
+  $('empty').hidden=false;
  }
 }
 start();
