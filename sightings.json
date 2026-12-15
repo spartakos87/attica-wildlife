@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "areas": {
     "ano": [
       "Άνω Λιόσια",
@@ -125,9 +125,24 @@
       "Τατόι",
       38.16,
       23.8
+    ],
+    "kam": [
+      "Καματερό",
+      38.056,
+      23.705
     ]
   },
   "records": [
+    {
+      "id": "2026-12-14-kam-boar",
+      "area": "kam",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-12-14",
+      "publisher": "Alpha TV",
+      "url": "https://www.alphatv.gr/koinonia/vinteo-agriogourouno-kanei-voltes-sto-kamatero/",
+      "summary": "Βίντεο κατοίκου που δημοσίευσε ο Alpha δείχνει ένα αγριογούρουνο να κινείται σε γειτονιά του Καματερού."
+    },
     {
       "id": "2026-12-13-fyli-wolf",
       "area": "fyli",
