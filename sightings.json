@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "areas": {
     "ano": [
       "Άνω Λιόσια",
@@ -130,9 +130,39 @@
       "Καματερό",
       38.056,
       23.705
+    ],
+    "pfal": [
+      "Παλαιό Φάληρο",
+      37.928,
+      23.701
+    ],
+    "krat": [
+      "Κερατέα",
+      37.806,
+      23.977
     ]
   },
   "records": [
+    {
+      "id": "2026-12-15-petr-boar",
+      "area": "petr",
+      "species": "boar",
+      "observed": "2026-12-15",
+      "published": "2026-12-15",
+      "publisher": "Newsbeast",
+      "url": "https://www.newsbeast.gr/greece/arthro/13568821/agriogourouna-echoun-kanei-steki-tis-geitonies-tis-petroupolis-bainoun-se-pylotes-polykatoikion-kai-paidikes-chares",
+      "summary": "Σύμφωνα με το ρεπορτάζ, κάτοικοι είδαν το βράδυ ένα μεγάλο αγριογούρουνο να περνά μπροστά από σπίτια και να μπαίνει σε πυλωτές στην Πετρούπολη."
+    },
+    {
+      "id": "2026-12-15-petr-boar-park",
+      "area": "petr",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-12-15",
+      "publisher": "OnCamera.gr",
+      "url": "https://oncamera.gr/agriogoyroyna-kai-alepoydes-anastatonoyn-tis-geitonies-tis-petroypolis",
+      "summary": "Κάτοικοι ανέφεραν ότι λίγες ημέρες πριν από το δημοσίευμα είδαν ένα αγριογούρουνο με τρία μικρά να περνούν από πάρκο και παιδική χαρά στην Πετρούπολη το μεσημέρι."
+    },
     {
       "id": "2026-12-14-kam-boar",
       "area": "kam",
@@ -162,6 +192,16 @@
       "publisher": "Πρώτο Θέμα",
       "url": "https://www.protothema.gr/greece/article/1926119/lukos-emfanistike-sta-ano-liosia-deite-video/",
       "summary": "Κάτοικοι ανέφεραν λύκο που κινούνταν κοντά σε σπίτια και αυλές."
+    },
+    {
+      "id": "2026-12-12-pfal-fox",
+      "area": "pfal",
+      "species": "fox",
+      "observed": "2026-12-12",
+      "published": "2026-12-14",
+      "publisher": "Alpha TV",
+      "url": "https://www.alphatv.gr/koinonia/palaio-faliro-i-mikri-alepou-ta-katafere/",
+      "summary": "Η υπηρεσία του Δήμου Παλαιού Φαλήρου διέσωσε μια μικρή αλεπού που χτυπήθηκε από αυτοκίνητο και τη μετέφερε για κτηνιατρική περίθαλψη."
     },
     {
       "id": "2026-12-11-peir-fox",
@@ -202,6 +242,16 @@
       "publisher": "Athens Magazine",
       "url": "https://www.athensmagazine.gr/article/videos/thrakomakedones-agriogourouno-eisvallei-se-geitonia-video/",
       "summary": "Βίντεο δείχνει ένα αγριογούρουνο να αναποδογυρίζει κάδο απορριμμάτων σε δρόμο των Θρακομακεδόνων και να ψάχνει τροφή."
+    },
+    {
+      "id": "2026-12-07-krat-boar",
+      "area": "krat",
+      "species": "boar",
+      "observed": "2026-12-07",
+      "published": "2026-12-07",
+      "publisher": "notia.gr",
+      "url": "https://www.notia.gr/2026/12/%CF%8C%CF%84%CE%B1%CE%BD-%CE%B7-%CE%AC%CE%B3%CF%81%CE%B9%CE%B1-%CE%B6%CF%89%CE%AE-%CE%BA%CE%B1%CF%84%CE%B5%CE%B2%CE%B1%CE%AF%CE%BD%CE%B5%CE%B9-%CF%83%CF%84%CE%B7-%CE%B8%CE%AC%CE%BB%CE%B1%CF%83%CF%83/",
+      "summary": "Φωτογραφία που δημοσίευσε το notia.gr δείχνει τρία αγριογούρουνα να αναζητούν τροφή το πρωί στην παραλιακή ζώνη της Κερατέας."
     },
     {
       "id": "2026-12-06-ili-fox",
