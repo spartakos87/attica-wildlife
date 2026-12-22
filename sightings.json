@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21",
+  "checked": "2026-12-22",
   "areas": {
     "ano": [
       "Άνω Λιόσια",
@@ -143,6 +143,16 @@
     ]
   },
   "records": [
+    {
+      "id": "2026-12-20-par-boar",
+      "area": "par",
+      "species": "boar",
+      "observed": null,
+      "published": "2026-12-20",
+      "publisher": "Ζούγκλα",
+      "url": "https://www.zougla.gr/perierga/parnitha-dekades-agriogourouna-trigyrizoun-amerimna-ston-choro-stathmefsis-tou-teleferik/",
+      "summary": "Σε βίντεο που δημοσίευσε η Ζούγκλα διακρίνονται δεκάδες μικρά και μεγάλα αγριογούρουνα να κινούνται κοντά σε αυτοκίνητα στην Πάρνηθα."
+    },
     {
       "id": "2026-12-15-petr-boar",
       "area": "petr",
