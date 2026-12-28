@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "areas": {
     "ano": [
       "Άνω Λιόσια",
@@ -148,6 +148,16 @@
     ]
   },
   "records": [
+    {
+      "id": "2026-12-25-gly-fox",
+      "area": "gly",
+      "species": "fox",
+      "observed": null,
+      "published": "2026-12-25",
+      "publisher": "notia.gr",
+      "url": "https://www.notia.gr/2026/12/%CF%8C%CF%84%CE%B1%CE%BD-%CE%B7-%CE%AC%CE%B3%CF%81%CE%B9%CE%B1-%CE%B6%CF%89%CE%AE-%CF%83%CF%85%CE%BD%CE%B1%CE%BD%CF%84%CE%AC-%CF%84%CE%B7%CE%BD-%CF%80%CF%8C%CE%BB%CE%B7-%CE%BD%CF%85%CF%87%CF%84%CE%B5/",
+      "summary": "Το notia.gr αναφέρει ότι μια αλεπού διέσχισε τη νύχτα δρόμο στη Γλυφάδα και χάθηκε στη βλάστηση στην απέναντι πλευρά."
+    },
     {
       "id": "2026-12-22-sal-fox",
       "area": "sal",
