@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "areas": {
     "ano": [
       "Άνω Λιόσια",
@@ -148,6 +148,16 @@
     ]
   },
   "records": [
+    {
+      "id": "2026-12-28-vout-boar",
+      "area": "vout",
+      "species": "boar",
+      "observed": "2026-12-28",
+      "published": "2026-12-28",
+      "publisher": "RPN",
+      "url": "https://rpn.gr/neos-voytzas-xekinise-i-apomakrynsi-ton-agriochoiron-apo/",
+      "summary": "Σύμφωνα με μαρτυρία κατοίκου που δημοσίευσε το RPN, το βράδυ της 28ης Δεκεμβρίου απομακρύνθηκαν 18 αγριογούρουνα από τον οικισμό του Νέου Βουτζά."
+    },
     {
       "id": "2026-12-25-gly-fox",
       "area": "gly",
